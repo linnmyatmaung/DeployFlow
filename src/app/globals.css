@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  background: #101722;
+  color: #e5edf5;
+  font-family: system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { @apply mx-auto max-w-5xl px-5 py-10 sm:px-8; }
+header { padding: 1.5rem 0 2rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); line-height: 1.05; letter-spacing: -0.06em; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: -0.04em; margin-bottom: 0.7rem; }
+h3 { font-size: 1.15rem; font-weight: 650; }
+p { color: #b8c7d8; line-height: 1.6; }
+.intro { max-width: 42rem; font-size: 1.2rem; margin-top: 1rem; }
+.eyebrow { color: #7dd3fc; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.16em; font-weight: 700; margin-bottom: 0.7rem; }
+nav { @apply flex flex-wrap gap-4; margin-top: 1.5rem; }
+a { color: #7dd3fc; text-decoration: underline; text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 4px; }
+.stats { @apply grid grid-cols-1 gap-3 sm:grid-cols-3; }
+.stats div, .step { background: #192434; border: 1px solid #304055; border-radius: 0.8rem; padding: 1.2rem; }
+.stats span { display: block; color: #b8c7d8; font-size: 0.9rem; }
+.stats strong { font-size: 1.4rem; }
+.healthy { color: #86efac; }
+section:not(.stats) { margin-top: 3.5rem; scroll-margin-top: 1rem; }
+.steps { list-style: none; padding: 0; margin: 1.3rem 0 0; display: grid; gap: 0.75rem; }
+.step { display: flex; align-items: flex-start; gap: 1rem; }
+.step > div { min-width: 0; flex: 1; }
+.number { color: #7dd3fc; font-family: monospace; font-size: 1rem; padding-top: 0.2rem; }
+pre { background: #101722; border-radius: 0.4rem; padding: 0.8rem; overflow-x: auto; margin-top: 0.7rem; font-size: 0.9rem; }
+.command-block { display: flex; align-items: flex-start; gap: 0.6rem; }
+.command-block pre { flex: 1; min-width: 0; }
+.command-block .copy-control { margin-top: 0.7rem; }
+.copy-control { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; }
+.copy-button, .shell-controls select { background: #23344a; color: #e5edf5; border: 1px solid #45617e; border-radius: 0.4rem; padding: 0.4rem 0.7rem; }
+.copy-button { cursor: pointer; font-size: 0.85rem; white-space: nowrap; }
+.copy-button:hover { background: #304761; }
+.copy-button:focus-visible, .shell-controls select:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+.copy-status { color: #86efac; font-size: 0.8rem; }
+.shell-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem; }
+.copy-note { font-size: 0.9rem; margin-top: 0.6rem; }
+@media (max-width: 480px) {
+  .command-block { flex-wrap: wrap; }
+  .command-block pre { flex-basis: 100%; }
+}
