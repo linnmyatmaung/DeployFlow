@@ -6,7 +6,7 @@ Teach the journey from working source code to a tested, packaged and published a
 
 ## Scope
 
-The dashboard explains both workflows, displays application metadata and links to the health response. Vitest checks the response contract. Docker packages the standalone server. GitHub Actions validates changes and publishes successful main-branch images to GHCR.
+The dashboard explains both workflows and displays application metadata. The health response is available at `/api/health`. Vitest checks the response contract. Docker packages the standalone server. GitHub Actions validates changes and publishes successful main-branch images to GHCR.
 
 Production hosting, databases, application accounts, infrastructure provisioning and monitoring are outside scope.
 
@@ -36,15 +36,15 @@ Production hosting, databases, application accounts, infrastructure provisioning
 
 - M1–M3: Repository initialized. Clean npm installation, lint, type checks, six unit tests and the production build passed.
 - M4: Docker image built and ran. Dashboard and health endpoint returned HTTP 200. The temporary container was removed.
-- M5: Manual delivery guide written. Local build and container steps verified.
-- M6: Workflow written. Remote execution remains unverified.
+- M5: Manual GHCR push, pull and container startup succeeded in the supplied terminal output.
+- M6: Workflow written. The project owner reports automated publication now works.
 - M7: An intentionally incorrect assertion failed locally. Restoring it returned the suite to passing.
 - M8: Guides and presentation script written.
 
-### Pending remote verification
+### Rehearsal checklist
 
-- Publish and pull a manually tagged GHCR image.
-- Run pull request validation and main-branch publication on GitHub.
+- Record links to successful manual and automated demonstration results.
+- Rehearse pull request validation and main-branch publication on GitHub.
 - Observe failure and recovery in Actions.
 - Rehearse in Codespaces and record actual run links.
 

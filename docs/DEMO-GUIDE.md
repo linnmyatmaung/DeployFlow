@@ -6,9 +6,10 @@ Allow 20–25 minutes. Rehearse with a GitHub repository and a running Docker en
 
 1. Open a Codespace and verify port 3000.
 2. Run the manual guide through a successful publication and pull.
-3. Confirm a successful main-branch Actions run and record its commit tag.
-4. Prepare screenshots of successful and failed runs for network interruptions.
-5. Use a designated demo repository for intentional failing main commits.
+3. Rebuild the dev container once after receiving the updated configuration. Confirm port 3000 loads automatically.
+4. Confirm a successful main-branch Actions run and record its commit tag.
+5. Prepare screenshots of successful and failed runs for network interruptions.
+6. Use a designated demo repository for intentional failing main commits.
 
 ## Presentation
 
@@ -34,11 +35,11 @@ In the demo repository, change the application-name assertion in `tests/applicat
 
 ### 19–22 minutes
 
-Restore the correct assertion. Run tests, commit and push. Show the successful run. Pull the recovery commit image using the CI/CD guide.
+Restore the correct assertion. Run tests, commit and push. Show the successful run. The awake Codespace checks for the new image automatically.
 
 ### 22–25 minutes
 
-Run the recovered image and request its health endpoint. Compare manual steps with automated stages. Explain that GHCR stores the image and a runtime executes it.
+Open port 3000 after the monitor updates the container. Request its health endpoint. Compare manual steps with automated stages. Explain that GHCR stores the image and Codespaces runs it.
 
 ## Recovery
 

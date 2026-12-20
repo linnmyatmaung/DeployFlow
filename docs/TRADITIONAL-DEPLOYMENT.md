@@ -1,10 +1,10 @@
-# Traditional delivery
+# Workflow A — Manual delivery
 
-These commands use Bash in Codespaces or a local terminal. Run them from the repository root. Docker must be running. Use a GitHub account with access to the destination package.
+Run these commands from the DeployFlow repository folder. They work in PowerShell and Bash. Start Docker before building. Stop any server or container using port 3000 before starting the demo.
 
 ## 1. Install and validate
 
-```bash
+```powershell
 npm ci
 npm test
 npm run lint
@@ -12,52 +12,51 @@ npm run typecheck
 npm run build
 ```
 
-The lockfile controls installation. Tests check behavior, lint checks code conventions, and TypeScript checks types. The build produces the production application.
+Install the locked dependencies, run the tests and checks, then compile the production application. Continue after the commands succeed.
 
 ## 2. Build and tag
 
-```bash
-export GHCR_OWNER="your-lowercase-github-username"
-export IMAGE="ghcr.io/${GHCR_OWNER}/deployflow"
+```powershell
 docker build -t deployflow:local .
-docker tag deployflow:local "$IMAGE:manual-demo"
+docker tag deployflow:local ghcr.io/linnmyatmaung/deployflow:manual-demo
 ```
 
-The build packages the application. The tag gives the image a registry destination. Use the actual owner and repository image name.
+Docker builds the image using the shared Dockerfile. The tag gives the same local image a GHCR destination name.
 
 ## 3. Publish
 
-```bash
-docker login ghcr.io -u "$GHCR_OWNER"
-docker push "$IMAGE:manual-demo"
+```powershell
+docker login ghcr.io -u linnmyatmaung
+docker push ghcr.io/linnmyatmaung/deployflow:manual-demo
 ```
 
-At the password prompt, enter the GitHub token for your package access. Never put the token in a tracked file or command history. The push stores the image in GHCR.
+Login prompts for your GitHub credential. Push uploads the tagged image. Wait for the successful digest output before pulling.
 
 ## 4. Pull and run
 
-```bash
-docker pull "$IMAGE:manual-demo"
-docker run -d --name deployflow-manual -p 3000:3000 "$IMAGE:manual-demo"
-curl http://localhost:3000/api/health
-```
-
-The pull retrieves the published image. The run starts a container. Open port 3000 in Codespaces or visit http://localhost:3000 locally.
-
-## 5. Inspect and stop
-
-```bash
+```powershell
+docker pull ghcr.io/linnmyatmaung/deployflow:manual-demo
+docker run -d --rm --name deployflow-manual -p 3000:3000 ghcr.io/linnmyatmaung/deployflow:manual-demo
 docker logs deployflow-manual
-docker inspect deployflow-manual
-docker stop deployflow-manual
-docker rm deployflow-manual
 ```
 
-Logs show application output. Inspect shows container details. Stop and remove the container before reusing its name or port.
+Pull retrieves the published tag. Docker may reuse layers already present locally. Run starts the container in the background and maps host port 3000 to container port 3000.
+
+Open [http://localhost:3000](http://localhost:3000) or forward port 3000 in Codespaces. Check [http://localhost:3000/api/health](http://localhost:3000/api/health).
+
+## 5. Stop
+
+```powershell
+docker stop deployflow-manual
+```
+
+The `--rm` option removes the stopped container. The image remains in GHCR and locally.
 
 ## Troubleshooting
 
-- If the port is busy, stop the existing demo container or choose another host port.
-- If Docker cannot connect, start the Docker engine.
-- If a push or pull fails, check the image name and account access.
-- If the page fails, inspect container logs and the health response.
+- If Docker cannot connect, start Docker Desktop or the Codespaces Docker engine.
+- If port 3000 is busy, stop the existing demo server or container.
+- If the tag is not found, check whether the push completed successfully.
+- If the page fails to load, inspect the container logs and health response.
+
+Publishing stores an image. Running it on a machine starts the application. This guide does not deploy a hosted production service.

@@ -31,7 +31,7 @@ export default function Home() {
       <section id="cicd">
         <div className="eyebrow">Workflow B</div>
         <h2>Automated CI/CD</h2>
-        <p>Example pipeline stages. Live run results are available in GitHub Actions.</p>
+        <p>GitHub Actions publishes the image. An awake Codespace automatically pulls and runs updates. Open port 3000 to view the application.</p>
         <WorkflowSteps steps={automatedSteps} />
       </section>
     </main>
