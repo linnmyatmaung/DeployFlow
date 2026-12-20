@@ -11,7 +11,7 @@ export default function Home() {
     <main>
       <header>
         <div className="eyebrow">Software delivery lab</div>
-        <h1>Deploy</h1>
+        <h1>DeployFlow</h1>
         <p className="intro">From manual delivery to automated CI/CD. Explore the same application through two delivery workflows.</p>
         <nav aria-label="Page sections">
           <a href="#manual">Manual</a><a href="#cicd">CI/CD</a>
