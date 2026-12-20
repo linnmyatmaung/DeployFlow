@@ -12,7 +12,7 @@ flowchart LR
     Runtime --> Browser[Dashboard and health API]
 ```
 
-Manual delivery runs the same build steps from a developer terminal. GHCR stores the resulting image. An awake Codespace checks GHCR and runs updates through the dev container monitor.
+Manual delivery runs the same build steps from a developer terminal. GHCR stores the resulting image. After publication, Actions runs the deployment script in the configured Codespace.
 
 ## Application
 

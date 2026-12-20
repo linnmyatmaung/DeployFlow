@@ -4,20 +4,13 @@ set -uo pipefail
 IMAGE="ghcr.io/linnmyatmaung/deployflow:latest"
 CONTAINER="deployflow-workflow-b"
 OWNER_LABEL="deployflow.workflow-b"
-PID_FILE="/tmp/deployflow-workflow-b.pid"
-LOG_FILE="/tmp/deployflow-workflow-b.log"
-INTERVAL=120
 
-if [[ "${1:-}" == "--start" ]]; then
-  if [[ -f "$PID_FILE" ]]; then
-    read -r pid < "$PID_FILE"
-    if [[ "$pid" =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null; then
-      exit 0
-    fi
+if [[ -n "${1:-}" ]]; then
+  if [[ ! "$1" =~ ^[a-f0-9]{40}$ ]]; then
+    echo "Expected a full commit SHA."
+    exit 1
   fi
-  nohup bash "$0" > "$LOG_FILE" 2>&1 < /dev/null &
-  echo "$!" > "$PID_FILE"
-  exit 0
+  IMAGE="ghcr.io/linnmyatmaung/deployflow:sha-$1"
 fi
 
 deploy() {
@@ -55,14 +48,4 @@ deploy() {
   return 1
 }
 
-if [[ "${1:-}" == "--once" ]]; then
-  deploy
-  exit $?
-fi
-
-while true; do
-  if ! deploy; then
-    echo "Deployment check failed; retrying in $INTERVAL seconds."
-  fi
-  sleep "$INTERVAL"
-done
+deploy

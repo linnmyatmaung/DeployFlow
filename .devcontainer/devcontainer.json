@@ -10,5 +10,5 @@
     "3000": { "label": "DeployFlow", "onAutoForward": "notify" }
   },
   "postCreateCommand": "npm ci",
-  "postStartCommand": "bash .devcontainer/workflow-b.sh --start"
+  "postStartCommand": "bash .devcontainer/workflow-b.sh"
 }

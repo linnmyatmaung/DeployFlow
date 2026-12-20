@@ -59,9 +59,9 @@ Build and publish the image yourself, then pull and run it. Follow the [manual d
 
 Push changes to `main` or open a pull request. [GitHub Actions](https://github.com/linnmyatmaung/DeployFlow/actions) installs dependencies, checks the source, runs tests and builds the Docker image. Successful pushes to `main` publish SHA and `latest` tags to GHCR. Pull requests validate without publishing.
 
-After a successful main-branch run, an awake Codespace automatically pulls and runs the published image. The dev container checks for updates every two minutes and verifies the health endpoint. Open **Ports → 3000** to view it.
+After publication, the workflow pulls and runs the commit image in the configured Codespace and verifies its health endpoint. Open **Ports → 3000** to view it. Configure `CODESPACE_NAME` and `CODESPACES_TOKEN` as described in the [CI/CD guide](docs/CI-CD.md).
 
-Rebuild an existing Codespace's dev container once after receiving the updated configuration. Keep port 3000 free for the automated container. A sleeping Codespace checks for updates when it starts again.
+Rebuild an existing Codespace's dev container once after receiving the updated configuration. Keep port 3000 free for the automated container. On startup, the dev container runs the latest published image once.
 
 See the [CI/CD guide](docs/CI-CD.md) for deployment details and logs. GHCR stores the image. DeployFlow has no dedicated production server.
 

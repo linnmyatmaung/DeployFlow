@@ -35,11 +35,11 @@ In the demo repository, change the application-name assertion in `tests/applicat
 
 ### 19–22 minutes
 
-Restore the correct assertion. Run tests, commit and push. Show the successful run. The awake Codespace checks for the new image automatically.
+Restore the correct assertion. Run tests, commit and push. Show the successful run. Actions deploys the new image to the configured Codespace.
 
 ### 22–25 minutes
 
-Open port 3000 after the monitor updates the container. Request its health endpoint. Compare manual steps with automated stages. Explain that GHCR stores the image and Codespaces runs it.
+Open port 3000 after the deployment updates the container. Request its health endpoint. Compare manual steps with automated stages. Explain that GHCR stores the image and Codespaces runs it.
 
 ## Recovery
 

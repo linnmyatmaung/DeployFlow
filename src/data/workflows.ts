@@ -22,7 +22,7 @@ export const automatedSteps: WorkflowStep[] = [
   { title: "Build application", description: "Next.js compiles the production application." },
   { title: "Build Docker image", description: "Docker packages the same application and Dockerfile." },
   { title: "Publish to GHCR", description: "Successful main pushes publish commit and latest tags. Pull requests do not publish." },
-  { title: "Update Codespaces", description: "The Codespace monitor pulls the latest published image and runs it on port 3000. It checks for updates every two minutes while the Codespace is awake." },
-  { title: "Check application health", description: "The monitor checks the container health endpoint after starting each update. Open port 3000 in Codespaces to view DeployFlow." }
+  { title: "Update Codespaces", description: "After a successful push to main, GitHub Actions pulls the published commit image into the configured Codespace and runs it on port 3000." },
+  { title: "Check application health", description: "The deployment checks the container health endpoint after starting each update. Open port 3000 in Codespaces to view DeployFlow." }
 ];
 

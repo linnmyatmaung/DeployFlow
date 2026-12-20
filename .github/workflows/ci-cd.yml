@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
 
+concurrency:
+  group: deployflow-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   validate-and-package:
     runs-on: ubuntu-latest
@@ -45,3 +49,34 @@ jobs:
           docker tag deployflow:ci "$IMAGE:latest"
           docker push "$IMAGE:sha-$COMMIT_SHA"
           docker push "$IMAGE:latest"
+
+  deploy-codespace:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate-and-package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out deployment script
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Pull and run published image in Codespace
+        env:
+          GH_TOKEN: ${{ secrets.CODESPACES_TOKEN }}
+          CODESPACE_NAME: ${{ vars.CODESPACE_NAME }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" || -z "$CODESPACE_NAME" ]]; then
+            echo "Set CODESPACES_TOKEN and CODESPACE_NAME before deploying."
+            exit 1
+          fi
+
+          # Pre-generate an SSH key so gh codespace ssh never prompts on a fresh runner
+          mkdir -p ~/.ssh
+          if [[ ! -f ~/.ssh/id_ed25519 ]]; then
+            ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 -q
+          fi
+
+          # Copy the script into the codespace first, then execute it
+          gh codespace cp -c "$CODESPACE_NAME" .devcontainer/workflow-b.sh remote:/tmp/workflow-b.sh
+          gh codespace ssh -c "$CODESPACE_NAME" -- "chmod +x /tmp/workflow-b.sh && bash /tmp/workflow-b.sh '$COMMIT_SHA'"

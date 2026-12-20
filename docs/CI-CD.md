@@ -12,7 +12,7 @@ flowchart TD
     Docker --> Publish{Main push?}
     Publish -->|Yes| GHCR[Publish SHA and latest]
     Publish -->|No| Done[Validation complete]
-    GHCR --> Codespace[Awake Codespace checks GHCR]
+    GHCR --> Codespace[Actions deploys to configured Codespace]
     Codespace --> Run[Pull, run and check health]
 ```
 
@@ -33,19 +33,13 @@ Open [DeployFlow Actions](https://github.com/linnmyatmaung/DeployFlow/actions). 
 
 ## 2. Automatic Codespaces deployment
 
-The dev container starts `.devcontainer/workflow-b.sh` when the Codespace starts. The monitor checks GHCR every two minutes while the Codespace is awake.
+The deployment job runs after a successful main-branch publication. It runs `.devcontainer/workflow-b.sh` in the configured Codespace with the commit SHA. The script pulls that image, starts the container on port 3000 and checks its health endpoint.
 
-When the published image changes, the monitor replaces its own `deployflow-workflow-b` container, exposes port 3000, and checks `/api/health`. It retries failed checks. It leaves unrelated containers alone.
+The repository Actions variable `CODESPACE_NAME` must contain the target Codespace name. The Actions secret `CODESPACES_TOKEN` must contain a GitHub credential with access to that Codespace. The Codespace must be reachable and able to pull the GHCR image. Missing configuration or a failed connection fails the deployment job.
 
-After these dev container changes reach GitHub, rebuild the dev container once for an existing Codespace. New Codespaces use the updated configuration. Stop other servers using port 3000 before the monitor starts.
+The script replaces only its own `deployflow-workflow-b` container. Stop other servers using port 3000 first. Rebuild an existing dev container once after receiving these changes to stop the old polling monitor. New Codespaces run the latest published image once at startup.
 
-Open **Ports → 3000** to view DeployFlow. To inspect the monitor output, run:
-
-```bash
-tail -f /tmp/deployflow-workflow-b.log
-```
-
-The Codespace must be running and able to pull the GHCR image. A sleeping Codespace resumes deployment checks after it starts. GitHub Actions cannot wake it through this workflow.
+Open **Ports → 3000** to view DeployFlow. Inspect the deployment job in Actions for deployment output. If the Codespace is unavailable, start it and rerun the failed job.
 
 ## Image tags
 
@@ -53,7 +47,7 @@ The Codespace must be running and able to pull the GHCR image. A sleeping Codesp
 
 ## Publication boundary
 
-GitHub Actions builds and publishes the image. The Codespace monitor runs it automatically while the Codespace is awake. DeployFlow has no dedicated production server.
+GitHub Actions builds, publishes and deploys the image to the configured Codespace. DeployFlow has no dedicated production server.
 
 ## Troubleshooting
 
