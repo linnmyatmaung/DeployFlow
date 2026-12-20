@@ -2,10 +2,13 @@
   "name": "DeployFlow",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
   "features": {
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+    "ghcr.io/devcontainers/features/sshd:1": {}
   },
   "forwardPorts": [3000],
-  "portsAttributes": { "3000": { "label": "DeployFlow", "onAutoForward": "notify" } },
+  "portsAttributes": {
+    "3000": { "label": "DeployFlow", "onAutoForward": "notify" }
+  },
   "postCreateCommand": "npm ci",
   "postStartCommand": "bash .devcontainer/workflow-b.sh --start"
 }
