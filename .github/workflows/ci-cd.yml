@@ -77,6 +77,6 @@ jobs:
             ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 -q
           fi
 
-          # Copy the script into the codespace first, then execute it
-          gh codespace cp -c "$CODESPACE_NAME" .devcontainer/workflow-b.sh remote:/tmp/workflow-b.sh
-          gh codespace ssh -c "$CODESPACE_NAME" -- "chmod +x /tmp/workflow-b.sh && bash /tmp/workflow-b.sh '$COMMIT_SHA'"
+          # Transfer script via base64 to avoid gh codespace cp quoting issues and Windows CRLF
+          SCRIPT_B64="$(tr -d '\r' < .devcontainer/workflow-b.sh | base64 -w 0)"
+          gh codespace ssh -c "$CODESPACE_NAME" -- "printf '%s' '$SCRIPT_B64' | base64 -d > /tmp/workflow-b.sh && chmod +x /tmp/workflow-b.sh && bash /tmp/workflow-b.sh '$COMMIT_SHA'"
