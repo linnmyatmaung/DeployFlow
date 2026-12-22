@@ -73,4 +73,6 @@ See the [CI/CD guide](docs/CI-CD.md) for deployment details and logs. GHCR store
 - [Architecture](docs/ARCHITECTURE.md)
 - [Engineering decisions](docs/DECISIONS.md)
 
+![Visitors](https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Flinnmyatmaung%2FDeployFlow&label=VISITORS&countColor=%23263759)
+
 Codespaces, Actions and GHCR usage depends on your account plan and GitHub policies. Check usage before a session.
