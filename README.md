@@ -71,7 +71,6 @@ See the [CI/CD guide](docs/CI-CD.md) for deployment details and logs. GHCR store
 - [CI/CD workflow](docs/CI-CD.md)
 - [Project scope and milestones](docs/PROJECT.md)
 - [Architecture](docs/ARCHITECTURE.md)
-- [Presentation guide](docs/DEMO-GUIDE.md)
 - [Engineering decisions](docs/DECISIONS.md)
 
 Codespaces, Actions and GHCR usage depends on your account plan and GitHub policies. Check usage before a session.
